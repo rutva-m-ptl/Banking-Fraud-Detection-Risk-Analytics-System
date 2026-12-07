@@ -5,6 +5,7 @@ xgboost
 matplotlib
 seaborn
 streamlit
+plotly
 joblib
 mysql-connector-python
 openpyxl
