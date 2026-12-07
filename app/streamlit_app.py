@@ -103,15 +103,6 @@ st.markdown("""
         border-bottom: 2px solid #E2E8F0;
     }
 
-    /* Chart Container Cards */
-    .chart-box {
-        background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
-        padding: 16px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
-
     /* Tab Styling */
     .stTabs [data-baseweb="tab-list"] {
         gap: 8px;
@@ -180,6 +171,7 @@ with st.sidebar:
     - **Fraud Model:** XGBoost Classifier
     - **Validation Accuracy:** 95.15%
     - **Credit Risk Model:** Random Forest
+    - **Reporting Currency:** INR (₹)
     - **Dataset Volume:** 10,000 Records
     """)
 
@@ -247,7 +239,7 @@ with tab1:
         st.markdown(f"""
         <div class="kpi-card warning">
             <div class="kpi-title">Fraud Exposure Value</div>
-            <div class="kpi-value">${fraud_loss:,.0f}</div>
+            <div class="kpi-value">₹{fraud_loss:,.0f}</div>
             <div class="kpi-subtext">Total flagged transaction value</div>
         </div>
         """, unsafe_allow_html=True)
@@ -392,7 +384,7 @@ with tab2:
 
     with st.form("fraud_prediction_form"):
         c1, c2, c3 = st.columns(3)
-        txn_amount = c1.number_input("Transaction Amount ($)", min_value=1.0, max_value=100000.0, value=14500.0, step=100.0)
+        txn_amount = c1.number_input("Transaction Amount (₹)", min_value=1.0, max_value=500000.0, value=14500.0, step=500.0)
         anomaly_score = c2.slider("Behavioral Anomaly Score (0.00 - 1.00)", 0.0, 1.0, 0.72, step=0.01)
         device_risk = c3.slider("Device Risk Score (0 - 100)", 0.0, 100.0, 62.0, step=1.0)
 
@@ -402,7 +394,7 @@ with tab2:
         auth = c6.selectbox("Authentication Type", ["OTP", "Two-Factor Authentication", "Password Only", "Biometric"])
 
         c7, c8, c9 = st.columns(3)
-        avg_balance = c7.number_input("Average Monthly Balance ($)", min_value=100.0, max_value=1000000.0, value=95000.0, step=500.0)
+        avg_balance = c7.number_input("Average Monthly Balance (₹)", min_value=100.0, max_value=2000000.0, value=95000.0, step=1000.0)
         failed_30d = c8.number_input("Failed Transactions (Last 30 Days)", min_value=0, max_value=50, value=6)
         suspicious_ip = c9.selectbox("Suspicious IP Flag", ["No (0)", "Yes (1)"])
 
@@ -471,7 +463,7 @@ with tab2:
                 st.success(f"APPROVED: Transaction Within Normal Risk Threshold ({fraud_prob*100:.2f}% probability). Cleared for standard settlement.")
 
             st.markdown(f"""
-            - **Transaction Amount:** ${txn_amount:,.2f}
+            - **Transaction Amount:** ₹{txn_amount:,.2f}
             - **Channel & Auth:** {channel} via {auth}
             - **Anomaly Score:** {anomaly_score:.2f} / 1.00
             - **Amount-to-Balance Ratio:** {(txn_amount / (avg_balance + 1.0)):.3f}
@@ -523,7 +515,7 @@ with tab3:
             y="credit_risk_score",
             color="customer_risk_category",
             title="Monthly Balance vs. Credit Risk Score (Sampled Accounts)",
-            labels={"avg_monthly_balance": "Average Monthly Balance ($)", "credit_risk_score": "Credit Risk Score (0-100)"},
+            labels={"avg_monthly_balance": "Average Monthly Balance (₹)", "credit_risk_score": "Credit Risk Score (0-100)"},
             color_discrete_map={"Low Risk": "#059669", "Medium Risk": "#D97706", "High Risk": "#DC2626"},
             opacity=0.7
         )
